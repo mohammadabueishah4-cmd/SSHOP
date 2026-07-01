@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOU IN — أحذية أوروبية أصلية</title>
+<meta name="description" content="YOU IN. أحذية أوروبية أصلية، توصيل داخل الأردن، الدفع عند الاستلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS ===== */
+:root{
+  --bg: #0A0A0B;
+  --bg-alt: #141416;
+  --bg-card: #17181A;
+  --line: #26272A;
+  --text: #F5F3EF;
+  --text-muted: #97979D;
+  --lime: #CBFF4D;
+  --lime-dim: #A9DE33;
+  --coral: #FF5D3A;
+
+  --display: 'Tajawal', 'Cairo', sans-serif;
+  --body: 'Cairo', 'Tajawal', sans-serif;
+
+  --radius: 14px;
+  --container: 1180px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+
+:focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:999;
+  opacity:.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.eyebrow{
+  font-family:var(--body);
+  font-weight:700;
+  font-size:.8rem;
+  letter-spacing:.06em;
+  color:var(--lime);
+  margin-bottom:.75rem;
+}
+
+h1,h2,h3,h4{ font-family:var(--display); font-weight:900; letter-spacing:-.01em; }
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.85rem 1.6rem;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.95rem;
+  border:1px solid transparent;
+  transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  white-space:nowrap;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn-lime{ background:var(--lime); color:#0A0A0B; }
+.btn-lime:hover{ background:var(--lime-dim); }
+.btn-accent{ background:var(--coral); color:#0A0A0B; padding:.6rem 1.3rem; font-size:.88rem;}
+.btn-ghost{ background:transparent; color:var(--text); border-color:var(--line); }
+.btn-ghost:hover{ border-color:var(--lime); color:var(--lime); }
+.btn-sm{ padding:.5rem 1.1rem; font-size:.82rem; background:var(--text); color:#0A0A0B; }
+.btn-sm:hover{ background:var(--lime); }
+.btn-lg{ padding:1.05rem 2rem; font-size:1rem; }
+
+/* ===== NAV ===== */
+.nav{
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; gap:2rem;
+  padding:1.1rem clamp(1.2rem,4vw,3rem);
+  background:rgba(10,10,11,.75);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.logo{ display:flex; align-items:center; gap:.5rem; margin-inline-end:auto; }
+.logo-mark{ color:var(--lime); font-size:1rem; }
+.logo-text{ font-family:var(--display); font-weight:900; font-size:1.3rem; letter-spacing:.02em; }
+.nav-links{ display:flex; gap:1.8rem; font-weight:600; color:var(--text-muted); }
+.nav-links a:hover{ color:var(--lime); }
+.nav-toggle{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; }
+.nav-toggle span{ width:22px; height:2px; background:var(--text); }
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:2rem;
+  padding:clamp(3rem,8vw,6rem) clamp(1.2rem,4vw,3rem) 4rem;
+  max-width:var(--container);
+  margin:0 auto;
+}
+.hero-title{
+  font-size:clamp(3rem,7.5vw,5.4rem);
+  line-height:.98;
+}
+.hero-title .outline{
+  -webkit-text-stroke:2px var(--lime);
+  color:transparent;
+}
+.hero-sub{
+  max-width:32em; margin-top:1.4rem;
+  color:var(--text-muted); font-size:1.08rem;
+}
+.hero-actions{ display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap; }
+.hero-stats{
+  display:flex; gap:2.2rem; margin-top:3rem;
+  padding-top:1.6rem; border-top:1px solid var(--line);
+}
+.hero-stats strong{ display:block; font-family:var(--display); font-size:1.3rem; color:var(--lime); }
+.hero-stats span{ font-size:.8rem; color:var(--text-muted); }
+
+.hero-visual{ position:relative; display:flex; align-items:center; justify-content:center; }
+.shoe-art{ width:100%; max-width:480px; }
+.shoe-body{ fill:var(--bg-card); stroke:var(--lime); stroke-width:2; }
+.shoe-line{ fill:none; stroke:var(--line); stroke-width:2; }
+.shoe-sole{ fill:none; stroke:var(--coral); stroke-width:3; stroke-linecap:round; }
+.shoe-lace{ fill:var(--lime); }
+
+.badge-stamp{
+  position:absolute; top:0; left:0; width:110px; height:110px;
+  animation:spin 16s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.badge-stamp svg{ width:100%; height:100%; }
+.badge-stamp text{ fill:var(--text-muted); font-family:var(--body); }
+.badge-center{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:var(--lime); font-size:1.6rem; font-weight:900; animation:none;
+}
+
+/* ===== MARQUEE ===== */
+.marquee{
+  overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  background:var(--bg-alt);
+}
+.marquee-track{
+  display:flex; gap:1rem; white-space:nowrap;
+  padding:.9rem 0;
+  animation:marquee 22s linear infinite;
+  width:max-content;
+}
+.marquee-track span{
+  font-family:var(--display); font-weight:900; font-size:1.1rem;
+  color:var(--text-muted); letter-spacing:.03em; padding:0 .6rem;
+}
+.marquee-track span:nth-child(4n+1){ color:var(--lime); }
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ===== VALUES ===== */
+.values{
+  max-width:var(--container); margin:0 auto;
+  padding:4.5rem clamp(1.2rem,4vw,3rem);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+}
+.value-card{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:1.8rem;
+}
+.value-num{ font-family:var(--display); color:var(--lime); font-size:1rem; }
+.value-card h3{ margin-top:.6rem; font-size:1.2rem; }
+.value-card p{ margin-top:.5rem; color:var(--text-muted); font-size:.92rem; }
+
+/* ===== SECTION HEAD ===== */
+.section-head{ max-width:var(--container); margin:0 auto; padding:0 clamp(1.2rem,4vw,3rem); }
+.section-head h2{ font-size:clamp(2rem,4vw,2.8rem); }
+
+/* ===== COLLECTION ===== */
+.collection{ padding:2rem 0 5rem; }
+.product-grid{
+  max-width:var(--container); margin:2.5rem auto 0;
+  padding:0 clamp(1.2rem,4vw,3rem);
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem;
+}
+.product-card{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.product-card:hover{ border-color:var(--lime); transform:translateY(-4px); }
+.product-media{
+  position:relative; background:linear-gradient(160deg,#1c1d20,#101012);
+  padding:1.6rem 1rem .6rem; display:flex; justify-content:center;
+}
+.mini-shoe{ width:80%; fill:none; stroke:var(--text-muted); stroke-width:2; }
+.product-card:hover .mini-shoe{ stroke:var(--lime); }
+.product-tag{
+  position:absolute; top:.7rem; right:.7rem;
+  background:var(--lime); color:#0A0A0B;
+  font-size:.7rem; font-weight:800; padding:.25rem .6rem; border-radius:999px;
+}
+.product-tag-limited{ background:var(--coral); }
+.product-info{ padding:1.1rem 1.2rem 1.4rem; }
+.product-info h3{ font-size:1.05rem; }
+.product-desc{ color:var(--text-muted); font-size:.85rem; margin-top:.3rem; }
+.product-row{ display:flex; align-items:center; justify-content:space-between; margin-top:1rem; }
+.price{ font-family:var(--display); font-weight:900; color:var(--lime); font-size:1.2rem; }
+
+/* ===== STORY ===== */
+.story{ background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.story-inner{ max-width:var(--container); margin:0 auto; padding:5rem clamp(1.2rem,4vw,3rem); }
+.story h2{ font-size:clamp(2rem,4vw,2.8rem); max-width:14em; }
+.story-text{ max-width:42em; margin-top:1.4rem; color:var(--text-muted); font-size:1.05rem; }
+.story-track{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+  margin-top:3rem; position:relative;
+}
+.story-track::before{
+  content:''; position:absolute; top:7px; left:0; right:0; height:1px; background:var(--line);
+}
+.story-step{ position:relative; padding-top:2rem; }
+.step-dot{
+  position:absolute; top:0; right:0; width:14px; height:14px; border-radius:50%;
+  background:var(--bg-card); border:2px solid var(--line);
+}
+.step-dot.active{ background:var(--lime); border-color:var(--lime); }
+.story-step h4{ font-size:.95rem; color:var(--text-muted); }
+.story-step p{ margin-top:.4rem; font-size:.95rem; }
+
+/* ===== HOW ===== */
+.how{ padding:5rem 0; }
+.how-grid{
+  max-width:var(--container); margin:2.5rem auto 0;
+  padding:0 clamp(1.2rem,4vw,3rem);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+}
+.how-card{
+  border:1px solid var(--line); border-radius:var(--radius); padding:2rem 1.6rem;
+  text-align:center; background:var(--bg-card);
+}
+.how-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:42px; height:42px; border-radius:50%;
+  background:var(--lime); color:#0A0A0B; font-family:var(--display); font-weight:900;
+  margin-bottom:1rem;
+}
+.how-card h3{ font-size:1.1rem; }
+.how-card p{ margin-top:.5rem; color:var(--text-muted); font-size:.9rem; }
+
+/* ===== CONTACT ===== */
+.contact{ padding:0 clamp(1.2rem,4vw,3rem) 6rem; max-width:var(--container); margin:0 auto; }
+.contact-card{
+  background:linear-gradient(135deg,#17181A,#101012);
+  border:1px solid var(--line); border-radius:24px;
+  padding:clamp(2.5rem,6vw,5rem);
+  text-align:center;
+}
+.contact-card h2{ font-size:clamp(2rem,5vw,3rem); }
+.contact-sub{ color:var(--text-muted); margin-top:.8rem; }
+.contact-actions{ display:flex; gap:1rem; justify-content:center; margin-top:2rem; flex-wrap:wrap; }
+
+/* ===== FOOTER ===== */
+.footer{ border-top:1px solid var(--line); padding:2.5rem clamp(1.2rem,4vw,3rem); }
+.footer-top{ display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+.footer-tag{ color:var(--text-muted); font-size:.9rem; }
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:1.4rem; padding-top:1.4rem; border-top:1px solid var(--line);
+  color:var(--text-muted); font-size:.85rem; flex-wrap:wrap; gap:1rem;
+}
+.footer-links{ display:flex; gap:1.4rem; }
+.footer-links a:hover{ color:var(--lime); }
+
+/* ===== FLOAT CTA (mobile) ===== */
+.float-cta{
+  display:none;
+  position:fixed; bottom:1rem; left:1rem; right:1rem; z-index:90;
+  background:var(--lime); color:#0A0A0B;
+  text-align:center; font-weight:800;
+  padding:1rem; border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .values, .how-grid{ grid-template-columns:repeat(2,1fr); }
+  .product-grid{ grid-template-columns:repeat(2,1fr); }
+  .story-track{ grid-template-columns:1fr; gap:2rem; }
+  .story-track::before{ display:none; }
+}
+@media (max-width: 860px){
+  .hero{ grid-template-columns:1fr; text-align:center; }
+  .hero-actions, .hero-stats{ justify-content:center; }
+  .hero-visual{ order:-1; }
+  .nav-links{ display:none; }
+  .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; }
+  .float-cta{ display:block; }
+  body{ padding-bottom:5rem; }
+}
+@media (max-width: 560px){
+  .values, .how-grid, .product-grid{ grid-template-columns:1fr; }
+  .hero-stats{ flex-direction:column; gap:1rem; align-items:center; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo">
+    <span class="logo-mark">◆</span>
+    <span class="logo-text">YOU IN</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#collection">المجموعة</a>
+    <a href="#story">القصة</a>
+    <a href="#how">طريقة الطلب</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+  <a href="#contact" class="btn btn-accent nav-cta">اطلب الآن</a>
+  <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">دفعة محدودة — أحذية أوروبية أصلية 100%</p>
+    <h1 class="hero-title">
+      مو كل حدا<br>
+      <span class="outline">داخل.</span>
+    </h1>
+    <p class="hero-sub">حذاء أصلي، سعر واضح، وتوصيل لباب البيت. هاي أول خطوة من رحلة YOU IN — من الصفر لحد البراند.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn btn-lime">شوف المجموعة</a>
+      <a href="#story" class="btn btn-ghost">اعرف القصة</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>100%</strong><span>أصلي مضمون</span></div>
+      <div><strong>COD</strong><span>الدفع عند الاستلام</span></div>
+      <div><strong>24–72h</strong><span>توصيل داخل الأردن</span></div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 520 300" class="shoe-art">
+      <path d="M40 210 C40 170 70 150 110 145 C140 141 150 120 175 108 C200 96 235 92 260 100 C275 105 285 118 300 122 C330 130 365 122 395 135 C425 148 450 165 465 195 C472 210 468 225 450 228 L60 228 C48 228 40 222 40 210 Z" class="shoe-body"/>
+      <path d="M175 108 C182 128 182 150 165 165" class="shoe-line"/>
+      <path d="M230 96 C232 118 228 140 210 155" class="shoe-line"/>
+      <path d="M60 228 L60 245 L455 245 L465 228" class="shoe-sole"/>
+      <circle cx="120" cy="130" r="3" class="shoe-lace"/>
+      <circle cx="140" cy="120" r="3" class="shoe-lace"/>
+      <circle cx="160" cy="113" r="3" class="shoe-lace"/>
+    </svg>
+    <div class="badge-stamp">
+      <svg viewBox="0 0 160 160">
+        <path id="stampCircle" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" fill="none"/>
+        <text font-size="13" letter-spacing="3">
+          <textPath href="#stampCircle" startOffset="0%">ORIGINAL • GUARANTEED • YOU IN •</textPath>
+        </text>
+      </svg>
+      <span class="badge-center">✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>YOU IN</span><span>•</span><span>ORIGINAL ONLY</span><span>•</span><span>YOU IN</span><span>•</span><span>ORIGINAL ONLY</span><span>•</span>
+    <span>YOU IN</span><span>•</span><span>ORIGINAL ONLY</span><span>•</span><span>YOU IN</span><span>•</span><span>ORIGINAL ONLY</span><span>•</span>
+  </div>
+</div>
+
+<!-- VALUE PROPS -->
+<section class="values">
+  <div class="value-card">
+    <span class="value-num">01</span>
+    <h3>أصلي 100%</h3>
+    <p>كل قطعة مستوردة مباشرة من أوروبا، وفيها ضمان استبدال إذا مش مطابقة للوصف.</p>
+  </div>
+  <div class="value-card">
+    <span class="value-num">02</span>
+    <h3>دفع عند الاستلام</h3>
+    <p>تدفع لما توصلك القطعة لبيتك، بكل أمان وبدون أي التزام مسبق.</p>
+  </div>
+  <div class="value-card">
+    <span class="value-num">03</span>
+    <h3>كميات محدودة</h3>
+    <p>كل دفعة عدد قطع محدود — يلي يسبق يطلب.</p>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="section-head">
+    <p class="eyebrow">المجموعة الحالية</p>
+    <h2>اختر رقمك.</h2>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-media">
+        <svg viewBox="0 0 300 180" class="mini-shoe"><use href="#shoeShape"/></svg>
+        <span class="product-tag">جديد</span>
+      </div>
+      <div class="product-info">
+        <h3>سنيكرز كلاسيك أبيض</h3>
+        <p class="product-desc">جلد طبيعي، مقاسات 40–45</p>
+        <div class="product-row">
+          <span class="price">45 د.أ</span>
+          <a href="#contact" class="btn btn-sm">اطلب</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-media">
+        <svg viewBox="0 0 300 180" class="mini-shoe"><use href="#shoeShape"/></svg>
+        <span class="product-tag product-tag-limited">كمية محدودة</span>
+      </div>
+      <div class="product-info">
+        <h3>رياضي أسود مطاطي</h3>
+        <p class="product-desc">مقاوم للماء، مقاسات 39–44</p>
+        <div class="product-row">
+          <span class="price">52 د.أ</span>
+          <a href="#contact" class="btn btn-sm">اطلب</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-media">
+        <svg viewBox="0 0 300 180" class="mini-shoe"><use href="#shoeShape"/></svg>
+        <span class="product-tag">الأكثر طلبًا</span>
+      </div>
+      <div class="product-info">
+        <h3>كاجوال بيج إيطالي</h3>
+        <p class="product-desc">صناعة إيطالية، مقاسات 40–46</p>
+        <div class="product-row">
+          <span class="price">58 د.أ</span>
+          <a href="#contact" class="btn btn-sm">اطلب</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-media">
+        <svg viewBox="0 0 300 180" class="mini-shoe"><use href="#shoeShape"/></svg>
+        <span class="product-tag">جديد</span>
+      </div>
+      <div class="product-info">
+        <h3>بوت جلد بني</h3>
+        <p class="product-desc">جلد أصلي، مقاسات 41–45</p>
+        <div class="product-row">
+          <span class="price">65 د.أ</span>
+          <a href="#contact" class="btn btn-sm">اطلب</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- shared shoe shape used by product cards -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="shoeShape">
+        <path d="M20 130 C20 110 35 100 55 98 C70 96 75 85 88 79 C100 73 118 71 130 75 C138 78 143 84 150 86 C165 90 183 86 198 92 C213 98 226 107 233 122 C237 130 235 137 226 139 L30 139 C24 139 20 136 20 130 Z"/>
+        <path d="M30 139 L30 148 L230 148 L235 139"/>
+      </g>
+    </defs>
+  </svg>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-inner">
+    <p class="eyebrow">القصة</p>
+    <h2>من الصفر، وبنبني.</h2>
+    <p class="story-text">
+      YOU IN مش مجرد اسم على صندوق أحذية. هاي أول خطوة برحلة أطول — بنبنيها براند ملابس متكامل، خطوة خطوة، من إمكانيات بسيطة وإصرار مش بسيط.
+      كل قطعة بنبيعها اليوم بترجع بجزء منها لبناء المرحلة الجاية. يلي بيشتري معنا اليوم، جزء من القصة من البداية.
+    </p>
+    <div class="story-track">
+      <div class="story-step">
+        <span class="step-dot"></span>
+        <h4>المرحلة 1</h4>
+        <p>بيع أحذية أوروبية أصلية لتكوين رأس مال</p>
+      </div>
+      <div class="story-step">
+        <span class="step-dot"></span>
+        <h4>المرحلة 2</h4>
+        <p>إطلاق أول تشكيلة ملابس تحت اسم YOU IN</p>
+      </div>
+      <div class="story-step">
+        <span class="step-dot active"></span>
+        <h4>المرحلة 3</h4>
+        <p>براند متكامل، ومجتمع حقيقي حول الاسم</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="how" id="how">
+  <div class="section-head">
+    <p class="eyebrow">بسيطة وسريعة</p>
+    <h2>كيف تطلب</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <span class="how-num">1</span>
+      <h3>اختر القطعة</h3>
+      <p>تصفح المجموعة وحدد الموديل والمقاس المناسب إلك.</p>
+    </div>
+    <div class="how-card">
+      <span class="how-num">2</span>
+      <h3>راسلنا</h3>
+      <p>ابعتلنا طلبك عبر واتساب أو إنستغرام مع اسمك ورقمك وعنوانك.</p>
+    </div>
+    <div class="how-card">
+      <span class="how-num">3</span>
+      <h3>استلم وادفع</h3>
+      <p>القطعة توصلك لباب البيت، وتدفع وقت الاستلام.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-card">
+    <p class="eyebrow">جاهز تطلب؟</p>
+    <h2>راسلنا وخلينا نجهزلك.</h2>
+    <p class="contact-sub">حدد الموديل والمقاس، ونحن منتولى الباقي.</p>
+    <div class="contact-actions">
+      <a href="https://wa.me/962000000000" target="_blank" rel="noopener" class="btn btn-lime btn-lg">راسلنا واتساب</a>
+      <a href="https://instagram.com/you.in" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">تابعنا إنستغرام</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <span class="logo-text">YOU IN</span>
+    <span class="footer-tag">أنت جزء من القصة من البداية</span>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> YOU IN — عمّان، الأردن</span>
+    <div class="footer-links">
+      <a href="#collection">المجموعة</a>
+      <a href="#story">القصة</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#contact" class="float-cta">اطلب الآن</a>
+
+<script>
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile nav toggle
+const toggle = document.getElementById('navToggle');
+const nav = document.getElementById('nav');
+
+toggle.addEventListener('click', () => {
+  nav.classList.toggle('nav-open');
+  if (nav.classList.contains('nav-open')) {
+    const links = document.querySelector('.nav-links');
+    links.style.display = 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '100%';
+    links.style.right = '0';
+    links.style.left = '0';
+    links.style.background = '#0A0A0B';
+    links.style.padding = '1.5rem';
+    links.style.borderBottom = '1px solid #26272A';
+    links.style.gap = '1.2rem';
+    links.style.textAlign = 'center';
+  } else {
+    document.querySelector('.nav-links').removeAttribute('style');
+  }
+});
+
+// Close mobile nav after clicking a link
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    nav.classList.remove('nav-open');
+    document.querySelector('.nav-links').removeAttribute('style');
+  });
+});
+
+</script>
+</body>
+</html>
